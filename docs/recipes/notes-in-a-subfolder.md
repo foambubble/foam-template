@@ -60,6 +60,22 @@ foam_template:
 # ${FOAM_DATE_YEAR}-${FOAM_DATE_MONTH}-${FOAM_DATE_DATE}
 ```
 
+## Leave out what git ignores
+
+If you'd rather index the whole project, your `.gitignore` probably already lists the folders you don't want in Foam: build output, generated docs, caches. Turn on `foam.files.excludeGitIgnore` and Foam leaves them out too:
+
+```json
+{
+  "foam.files.excludeGitIgnore": true
+}
+```
+
+It's off by default, so notes you keep out of git on purpose stay in Foam. It's also all or nothing: to leave out build output but keep a gitignored `personal/` folder, leave it off and add the build folders to `foam.files.exclude`. Your list replaces the default one, so copy over the defaults you still want.
+
+The files still show in the Explorer. To hide them there too, turn on VS Code's own `explorer.excludeGitIgnore`.
+
+Reload the window after changing the setting or a `.gitignore`; Foam will remind you. The `foam` CLI sees this setting only in the project's `.vscode/settings.json`, not in your user settings.
+
 ## Linking
 
 `[[wikilinks]]` work exactly as they do anywhere else — `[[my-note]]` finds `knowledge-base/my-note.md`, because Foam only indexes your notes folder.
